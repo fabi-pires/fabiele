@@ -1,191 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minhas Notas | Painel Escolar</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-
-        header {
-            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-            color: white;
-            padding: 25px 18px;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0 0 8px;
-            font-size: 27px;
-        }
-
-        header p {
-            margin: 0;
-            opacity: 0.95;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 850px;
-            margin: 25px auto;
-            padding: 0 16px 30px;
-        }
-
-        .resumo {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-
-        .resumo-card {
-            background: white;
-            padding: 20px 14px;
-            border-radius: 16px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-            text-align: center;
-        }
-
-        .resumo-card p {
-            margin: 0 0 10px;
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .resumo-card strong {
-            font-size: 27px;
-            color: #1d4ed8;
-        }
-
-        .secao {
-            background: white;
-            padding: 20px;
-            border-radius: 16px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-        }
-
-        .secao h2 {
-            margin-top: 0;
-            color: #1d4ed8;
-            font-size: 21px;
-        }
-
-        .disciplina {
-            padding: 17px 0;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .disciplina:last-child {
-            border-bottom: none;
-        }
-
-        .linha {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .nome {
-            font-weight: bold;
-        }
-
-        .nota {
-            font-weight: bold;
-            font-size: 18px;
-            color: #1d4ed8;
-            white-space: nowrap;
-        }
-
-        .barra {
-            width: 100%;
-            height: 9px;
-            background: #e2e8f0;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .progresso {
-            height: 100%;
-            background: #3b82f6;
-            border-radius: 20px;
-        }
-
-        .situacao {
-            margin-top: 8px;
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .observacao {
-            margin-top: 18px;
-            padding: 14px;
-            border-radius: 10px;
-            background: #eff6ff;
-            color: #1e40af;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .voltar {
-            display: block;
-            margin: 22px auto 0;
-            padding: 14px;
-            background: #2563eb;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        @media (max-width: 380px) {
-            .resumo-card strong {
-                font-size: 23px;
-            }
-
-            .secao {
-                padding: 16px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075b3b">
+  <title>Minhas Notas | Bio sem Mistério</title>
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="identidade.css?v=emerald-uniforme-20261121b">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f3f8f4;color:#183b2a}
+    header{background:linear-gradient(120deg,#075b3b,#168653);color:#fff;padding:28px 16px;text-align:center}
+    header h1{margin:0 0 8px;font-size:clamp(23px,4vw,30px)}
+    header p{margin:0;opacity:.92}
+    main{width:min(100% - 30px,850px);margin:24px auto 40px}
+    .painel{background:#fff;border:1px solid #deebe1;border-radius:16px;padding:22px;box-shadow:0 5px 18px #173b2010}
+    .status{padding:14px;border-radius:10px;background:#eff7f0;line-height:1.6}
+    .nota{padding:16px 0;border-bottom:1px solid #e5eee6}
+    .nota:last-child{border-bottom:0}
+    .nota h2{font-size:17px;margin:0 0 8px}
+    .nota p{margin:5px 0;line-height:1.5;color:#526354}
+    .valor{font-size:22px;font-weight:700;color:#08794b}
+    .voltar{display:inline-block;margin-top:18px;padding:12px 16px;border-radius:10px;background:#08794b;color:#fff;text-decoration:none;font-weight:700}
+    @media(max-width:480px){.painel{padding:16px}}
+  </style>
 </head>
-
 <body>
-    <header>
-        <h1>📊 Minhas Notas</h1>
-        <p>Acompanhe seu desempenho escolar</p>
-    </header>
+<header>
+  <h1>📊 Minhas Notas</h1>
+  <p>Consulte somente as avaliações registradas pela professora.</p>
+</header>
+<main>
+  <section class="painel" aria-live="polite">
+    <p id="statusNotas" class="status" role="status">Verificando seu acesso...</p>
+    <div id="listaNotas"></div>
+  </section>
+  <a href="aluno.html" class="voltar">← Voltar ao painel do aluno</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://ishkkvikgwwstisspgjc.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_6Wueqa-KQPrEeYIDl5lBQA_y0M1ySqf";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const statusNotas=document.getElementById("statusNotas");
+const listaNotas=document.getElementById("listaNotas");
 
-    <main class="container">
-        <a href="aluno.html" class="voltar">
-            ← Voltar ao painel do aluno
-        </a>
-    </main>
+function elemento(tag,classe,conteudo){
+  const el=document.createElement(tag);
+  if(classe)el.className=classe;
+  if(conteudo!==undefined)el.textContent=conteudo;
+  return el;
+}
 
-    <script>
-        const notas = [8.0, 7.0, 8.5, 6.5];
-        const media = notas.reduce((total, nota) => total + nota, 0) / notas.length;
+async function carregarNotas(){
+  try{
+    const {data:{user},error:erroAuth}=await db.auth.getUser();
+    if(erroAuth||!user){
+      location.replace("login.html");
+      return;
+    }
 
-        document.getElementById("mediaGeral").textContent =
-            media.toLocaleString("pt-BR", {
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 1
-            });
-    </script>
+    const {data:perfil,error:erroPerfil}=await db.from("perfis")
+      .select("aprovado,tipo_usuario")
+      .eq("id",user.id)
+      .maybeSingle();
+
+    if(erroPerfil||!perfil||perfil.aprovado!==true||perfil.tipo_usuario!=="aluno"){
+      statusNotas.textContent="Seu perfil não tem permissão para consultar esta página.";
+      await db.auth.signOut({scope:"local"});
+      location.replace("login.html");
+      return;
+    }
+
+    const {data:registros,error}=await db.from("respostas_atividades")
+      .select("id,atividade_id,nota_final,comentario_professora,atualizado_em,criado_em")
+      .eq("aluno_id",user.id)
+      .not("nota_final","is",null)
+      .order("atualizado_em",{ascending:false});
+
+    if(error){
+      statusNotas.textContent="Não foi possível consultar as notas agora. Tente novamente mais tarde.";
+      console.error("Erro ao consultar notas:",error);
+      return;
+    }
+
+    listaNotas.replaceChildren();
+    if(!registros||registros.length===0){
+      statusNotas.textContent="Ainda não há notas publicadas para você. Quando a professora corrigir uma atividade e registrar a nota, ela aparecerá aqui.";
+      return;
+    }
+
+    statusNotas.textContent=registros.length===1
+      ?"Você tem 1 avaliação com nota registrada."
+      :"Você tem "+registros.length+" avaliações com notas registradas.";
+
+    registros.forEach((registro)=>{
+      const card=elemento("article","nota");
+      const titulo=elemento("h2","","Avaliação da atividade");
+      const valor=elemento("p","valor","Nota: "+Number(registro.nota_final).toLocaleString("pt-BR"));
+      card.append(titulo,valor);
+      if(registro.comentario_professora){
+        card.appendChild(elemento("p","","Comentário da professora: "+registro.comentario_professora));
+      }
+      listaNotas.appendChild(card);
+    });
+  }catch(erro){
+    console.error("Falha inesperada ao carregar notas:",erro);
+    statusNotas.textContent="Ocorreu um erro ao carregar suas notas. Atualize a página e tente novamente.";
+  }
+}
+carregarNotas();
+</script>
 </body>
 </html>
